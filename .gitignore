@@ -6,3 +6,23 @@ terraform-provider-aws_v6.39.0_x5.exe
 *.tfvars
 crash.log
 *.plan
+------------------
+# Ansible_files
+------------------
+# SSH keys
+*.pem
+*.key
+
+# Ansible vault files (optional pattern)
+*.vault
+vault.yml
+
+# Inventory with sensitive IPs (optional)
+inventory.ini
+
+# Logs
+*.log
+
+# OS / editor files
+.DS_Store
+*.swp

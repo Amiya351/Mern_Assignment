@@ -1,0 +1,33 @@
+---
+
+- hosts: web
+  become: yes
+  vars:
+    repo_url: "my_github_repo_url"
+  tasks:
+    - name: Install Node.js
+      shell: |
+        curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+        apt-get install -y nodejs
+    - name: Install Git
+      apt:
+        name: git
+        state: present
+    - name: Clone the repository
+      git:
+        repo: "{{ repo_url }}"
+        dest: /home/ubuntu/app
+    - name: Install dependencies
+      command: npm install
+      args:
+        chdir: /home/ubuntu/app
+    - name: Create .env file
+      copy:
+        dest: /home/ubuntu/app/.env
+        content: |
+          MONGO_URI=mongodb://{{ hostvars['db']['ansible_host'] }}:27017/mydatabase
+          PORT=3000
+    - name: Start the application
+      command: npm start
+      args:
+        chdir: /home/ubuntu/app

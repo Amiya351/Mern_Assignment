@@ -1,0 +1,13 @@
+---
+- hosts: db
+  become: yes
+  tasks:
+    - name: Install MongoDB
+      shell: |
+        apt-get update
+        apt-get install -y mongodb
+    - name: Start MongoDB
+      service:
+        name: mongodb
+        state: started
+        enabled: yes

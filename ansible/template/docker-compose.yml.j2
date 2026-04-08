@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  backend:
+    image: your-dockerhub/backend:latest
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://{{ db_ip }}:27017/appdb
+
+  frontend:
+    image: your-dockerhub/frontend:latest
+    restart: always
+    ports:
+      - "3000:3000"

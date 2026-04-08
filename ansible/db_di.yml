@@ -1,0 +1,21 @@
+---
+- hosts: db
+  become: yes
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+    - name: Pull MongoDB Docker image
+      docker_image:
+        name: mongo:6.0
+        source: pull
+    - name: Run MongoDB container
+      command: >
+        docker run -d --name mongodb -p 27017:27017 restart=always mongo:6.0

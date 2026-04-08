@@ -1,0 +1,51 @@
+---
+- hosts: web
+  become: yes
+  vars:
+    db_host: "{{ hostvars['db']['ansible_host'] }}"
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+    - name: Install Docker Compose
+      apt:
+        name: docker-compose
+        state: present
+        update_cache: yes
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+    - name: Create app directory
+      file: 
+        path: /home/ubuntu/app
+        state: directory
+    - name: Copy Docker Compose file
+      copy:
+        dest: /home/ubuntu/app/docker-compose.yml
+        content: |
+          version: '3.8'
+          services:
+            backend:
+              image: your_dockerhub_username/backend:latest
+              container_name: backend
+              restart: always
+              ports:
+                - "5000:5000"
+              environment:
+                MONGO_URI: "mongodb://{{ db_host }}:27017/mydatabase"
+
+            frontend:
+              image: your_dockerhub_username/frontend:latest
+              container_name: frontend
+              restart: always
+              ports:
+                - "3000:3000"
+
+    - name: Docker Compose up
+      command: docker-compose up -d
+      args:
+        chdir: /home/ubuntu/app
